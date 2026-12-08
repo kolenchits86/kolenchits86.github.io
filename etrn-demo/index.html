@@ -22,6 +22,7 @@
         <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
         <nav class="main-nav" aria-label="Основная навигация">
           <button class="nav-item active" data-view="all"><span class="nav-icon">◫</span><span>Обзор</span></button>
+          <button class="nav-item" data-view="stats"><span class="nav-icon">▥</span><span>Статистика экспедиторов</span></button>
           <button class="nav-item" data-view="titles"><span class="nav-icon">▤</span><span>Титулы ЭТРН</span><span class="nav-count">7</span></button>
           <button class="nav-item" data-view="readiness"><span class="nav-icon">◉</span><span>Готовность к отправке</span><span class="nav-count warm">4</span></button>
           <button class="nav-item" data-view="logistics"><span class="nav-icon">⌁</span><span>Отклонения в пути</span><span class="nav-count">3</span></button>
@@ -82,6 +83,37 @@
               </div>
               <div class="stage-note"><span>✦</span><p><strong>Фокус дня:</strong> 3 ЭТРН ждут подписи получателя дольше 40 минут.</p></div>
             </article>
+          </section>
+
+          <section class="stats-page" id="stats-page" hidden>
+            <div class="stats-intro"><div><p class="stats-overline">КОНТРОЛЬ КАЧЕСТВА ПЕРЕВОЗОК</p><h2>Проблемы по экспедиторам</h2><p>Кто чаще задерживает подготовку и подписание ЭТРН · ноябрь 2026</p></div><button class="button button-light stats-month" id="stats-month">Ноябрь 2026 <span>⌄</span></button></div>
+            <div class="stats-kpis">
+              <article class="stats-kpi"><span>Перевозок за месяц</span><strong>561</strong><small>12 экспедиторов</small></article>
+              <article class="stats-kpi"><span>С отклонениями</span><strong>97 <em>17,3%</em></strong><small>уникальных перевозок</small></article>
+              <article class="stats-kpi"><span>Чаще всего не хватает данных</span><strong>37 <em class="stat-yellow">случаев</em></strong><small>перед отправкой</small></article>
+              <article class="stats-kpi"><span>Повторные проблемы</span><strong>4 <em class="stat-red">экспедитора</em></strong><small>10 и более перевозок</small></article>
+            </div>
+            <div class="stats-columns">
+              <article class="panel ranking-panel">
+                <div class="panel-heading"><div><h2>Рейтинг по числу проблем</h2><p>Перевозки с отклонениями за ноябрь</p></div><span class="ranking-tag">ТОП-7</span></div>
+                <div class="ranking-list" id="ranking-list"></div>
+                <div class="ranking-foot"><span class="rank-legend"><i></i>проблемных перевозок</span><span>всего 97</span></div>
+              </article>
+              <article class="panel causes-panel">
+                <div class="panel-heading"><div><h2>Основные причины</h2><p>По всем экспедиторам</p></div></div>
+                <div class="cause-row"><div class="cause-head"><span><i class="cause-icon cause-amber">◉</i>Не хватает данных до отгрузки</span><strong>37 <small>38%</small></strong></div><div class="cause-track"><i class="cause-fill fill-amber" style="width:38%"></i></div></div>
+                <div class="cause-row"><div class="cause-head"><span><i class="cause-icon cause-red">✍</i>Задержка подписания титулов</span><strong>37 <small>38%</small></strong></div><div class="cause-track"><i class="cause-fill fill-red" style="width:38%"></i></div></div>
+                <div class="cause-row"><div class="cause-head"><span><i class="cause-icon cause-blue">⇄</i>Технические сбои обмена</span><strong>23 <small>24%</small></strong></div><div class="cause-track"><i class="cause-fill fill-blue" style="width:24%"></i></div></div>
+                <div class="cause-insight"><span>✦</span><p><strong>Зона внимания:</strong> ООО «Тренд» — 12 случаев, когда до отправки не хватало данных.</p></div>
+              </article>
+            </div>
+            <article class="panel stats-table-panel">
+              <div class="panel-heading stats-table-heading"><div><h2>Подробно по экспедиторам</h2><p>Проблема для перевозки определяется по основному отклонению</p></div><div class="stats-table-tools"><label class="search-box"><span>⌕</span><input id="stats-search" type="search" placeholder="Найти экспедитора…" /></label><button class="button button-light export-button" id="export-stats"><span>⇩</span> Экспорт</button></div></div>
+              <div class="stats-filter-row"><button class="stats-filter active" data-stat-filter="all">Все 12</button><button class="stats-filter" data-stat-filter="repeat">10+ проблем</button><button class="stats-filter" data-stat-filter="missing">Часто не хватает данных</button></div>
+              <div class="table-wrap"><table class="stats-table"><thead><tr><th>ЭКСПЕДИТОР</th><th>ПЕРЕВОЗОК</th><th>С ОТКЛОНЕНИЯМИ</th><th>НЕТ ДАННЫХ</th><th>ЗАДЕРЖКА ТИТУЛОВ</th><th>ТЕХНИКА</th><th>ДОЛЯ ПРОБЛЕМ</th><th>ДИНАМИКА</th></tr></thead><tbody id="stats-rows"></tbody></table><div class="empty-state" id="stats-empty" hidden>Экспедиторы не найдены</div></div>
+              <div class="stats-table-footer"><span id="stats-count">Показано 12 экспедиторов</span><span>Период: 1–30 ноября 2026 · только демонстрационные данные</span></div>
+            </article>
+            <p class="stats-disclaimer">Статистика демонстрационная. Числа и названия контрагентов приведены как пример и не получены из SAP.</p>
           </section>
 
           <section class="panel issues-panel" id="issues">
